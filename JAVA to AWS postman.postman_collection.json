@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "ca067a47-97d1-45c9-a7c5-0fcc9c1d2dd1",
+    "name": "JAVA to AWS postman",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60218703",
+    "_collection_link": "https://go.postman.co/collection/60218703-ca067a47-97d1-45c9-a7c5-0fcc9c1d2dd1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "S3 upload",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [
+                "/C:/Users/amey6/Downloads/s3testfile.txt"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "localhost:8080/upload",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ec2 S3 upload",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [
+                "/C:/Users/amey6/Downloads/s3testfile_3.txt"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "ec2-54-253-145-52.ap-southeast-2.compute.amazonaws.com:8080/upload",
+          "host": [
+            "ec2-54-253-145-52",
+            "ap-southeast-2",
+            "compute",
+            "amazonaws",
+            "com"
+          ],
+          "port": "8080",
+          "path": [
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "S3 download",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/download/s3testfile.txt",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "download",
+            "s3testfile.txt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ec2 S3 download",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "ec2-54-253-145-52.ap-southeast-2.compute.amazonaws.com:8080/download/s3testfile_3.txt",
+          "host": [
+            "ec2-54-253-145-52",
+            "ap-southeast-2",
+            "compute",
+            "amazonaws",
+            "com"
+          ],
+          "port": "8080",
+          "path": [
+            "download",
+            "s3testfile_3.txt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ec2 hello",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "ec2-54-253-145-52.ap-southeast-2.compute.amazonaws.com:8080/hello",
+          "host": [
+            "ec2-54-253-145-52",
+            "ap-southeast-2",
+            "compute",
+            "amazonaws",
+            "com"
+          ],
+          "port": "8080",
+          "path": [
+            "hello"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DynamoDB add",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"id\" : 2,\r\n \"name\" : \"iphone\",\r\n \"price\" : 252370.60\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DynamoDB get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DynamoDB put",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "hello",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/hello",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "hello"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
