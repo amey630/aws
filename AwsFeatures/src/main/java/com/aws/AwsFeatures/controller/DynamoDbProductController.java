@@ -11,7 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/products")
 @RequiredArgsConstructor
-public class ProductController {
+public class DynamoDbProductController {
 
     @Autowired
     private final ProductService service;

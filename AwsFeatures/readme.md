@@ -29,3 +29,6 @@ Connect Local to dynamoDB connect with local profile
 
 Connect EC2 to DynamoDB via ROLES
     java -jar AwsFeatures-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev
+
+
+SQS - localhost:8080/sqs/push/{msg}
